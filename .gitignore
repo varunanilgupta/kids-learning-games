@@ -1,0 +1,25 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node (for any future tooling)
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Generated files
+**/tools/out/
+*.log

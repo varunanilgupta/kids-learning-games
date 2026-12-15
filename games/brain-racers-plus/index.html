@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A free learning game for ages 4–8: race, spell, count and explore. No ads, no accounts." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>" />
+  <title>Brain Racers Plus! — Race, Spell, Count &amp; Explore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== HOME ==================== -->
+    <section id="screen-home" class="screen screen-active" aria-label="Home Screen">
+      <div class="sky-backdrop" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="floating-planet planet-deco-1">🪐</div>
+        <div class="floating-planet planet-deco-2">🌈</div>
+      </div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-flag" aria-hidden="true">🏁</span>
+          <div>
+            <h1 class="brand-title">Brain Racers <span>Plus!</span></h1>
+            <p class="brand-sub">Race • Spell • Count • Explore</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="star-pill" title="Your Stars"><span class="star-spin">⭐</span><span id="home-stars">0</span></div>
+          <button id="btn-rider-name" class="chip-btn rider-chip" title="Change Rider Name">
+            <span>🧒</span><span id="display-rider-name">Super Rider</span><span class="edit-mini">✏️</span>
+          </button>
+          <div class="level-pills" role="group" aria-label="Learning level">
+            <button class="level-btn" data-level="starter" title="Ages 4–5">🌱<span class="lbl"> Starter</span></button>
+            <button class="level-btn" data-level="explorer" title="Ages 6–7">🚀<span class="lbl"> Explorer</span></button>
+            <button class="level-btn" data-level="brainiac" title="Ages 7–8">🔥<span class="lbl"> Brainiac</span></button>
+          </div>
+          <button id="btn-parent-corner" class="chip-btn parent-chip" title="Parent Corner">🛡️<span class="lbl"> Parents</span></button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <section class="hero">
+          <button id="btn-home-ride" class="hero-ride" title="Open Garage">
+            <canvas id="home-ride-canvas" width="360" height="190" aria-hidden="true"></canvas>
+            <div class="hero-ride-info">
+              <span class="hero-ride-label">Your Ride</span>
+              <strong id="home-ride-name">Red Lightning Bike</strong>
+              <span class="hero-ride-cta">🛠️ Customise</span>
+            </div>
+          </button>
+
+          <div class="hero-side">
+            <div class="buddy-bubble">
+              <span class="buddy-avatar" id="voice-avatar-badge">🦸‍♂️</span>
+              <div class="buddy-text">
+                <strong id="voice-buddy-title">Captain Zoom says:</strong>
+                <span id="voice-buddy-line">"Pick a race track and let's zoom into learning!"</span>
+              </div>
+              <div class="buddy-pick" role="group" aria-label="Choose Voice Buddy">
+                <button class="persona-btn" data-persona="zoom" title="Captain Zoom">🦸‍♂️</button>
+                <button class="persona-btn" data-persona="owl" title="Prof. Owl">🦉</button>
+                <button class="persona-btn" data-persona="sunny" title="Sunny">🌟</button>
+                <button id="btn-greet-test" class="persona-btn hear-btn" title="Hear Voice Buddy">🗣️</button>
+              </div>
+            </div>
+
+            <div class="rank-row">
+              <div class="rank-card">
+                <span class="rank-emoji" id="rank-emoji">🐣</span>
+                <div class="rank-info">
+                  <strong id="rank-name">Rookie</strong>
+                  <div class="xp-bar"><div id="rank-xp-fill"></div></div>
+                  <small id="rank-next">120 XP to Racer</small>
+                </div>
+              </div>
+              <button id="btn-daily" class="daily-btn" title="Daily mystery chest"><span class="daily-icon" id="daily-icon">🧰</span><span class="daily-lbl" id="daily-lbl">Daily chest!</span></button>
+            </div>
+            <div class="goal-line" id="goal-line">🎯 Next goal…</div>
+
+            <div class="quick-actions">
+              <button id="btn-quick-race" class="qa-btn qa-race"><span class="qa-emoji">⚡</span><span>Quick Play<small id="quick-race-sub">Race • Mix</small></span></button>
+              <button id="btn-open-garage" class="qa-btn qa-garage"><span class="qa-emoji">🏎️</span><span>Garage<small>Vehicles & upgrades</small></span></button>
+              <button id="btn-open-stickers" class="qa-btn qa-stickers"><span class="qa-emoji">📒</span><span>Trophies<small id="sticker-count">0/0</small></span></button>
+              <button id="btn-open-explorer" class="qa-btn qa-explorer"><span class="qa-emoji">🔭</span><span>Explorer<small>Tap &amp; hear</small></span></button>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <h2>🎮 Choose how to play</h2>
+          <span class="section-hint">Then pick what to learn — get everything right for a 🏆 PERFECT trophy!</span>
+        </div>
+        <div id="modes-grid" class="modes-grid"></div>
+      </main>
+    </section>
+
+    <!-- ==================== CONCEPT PICKER ==================== -->
+    <section id="screen-concepts" class="screen" aria-label="Choose a concept">
+      <header class="concepts-head">
+        <button id="btn-concepts-back" class="toy-btn ghost back-btn">⬅ Back</button>
+        <div class="concepts-title">
+          <span class="concepts-mode-emoji" id="concepts-mode-emoji">🏁</span>
+          <div>
+            <h2 id="concepts-mode-name">Race</h2>
+            <p id="concepts-mode-desc">Pick what you want to learn!</p>
+          </div>
+        </div>
+        <div class="star-pill"><span class="star-spin">⭐</span><span id="concepts-stars">0</span></div>
+      </header>
+      <h3 class="concepts-ask">📚 What do you want to learn?</h3>
+      <div id="concepts-grid" class="concepts-grid"></div>
+    </section>
+
+    <!-- ==================== PLAY (Quest, Balloon, Memory, Lightning) ==================== -->
+    <section id="screen-play" class="screen" aria-label="Play">
+      <div class="play-hud">
+        <button id="btn-play-exit" class="hud-btn" title="Back">⬅</button>
+        <div class="play-title">
+          <span id="play-mode-badge" class="play-badge">🎈</span>
+          <div><strong id="play-title">Balloon Pop</strong><small id="play-sub">🔢 Math</small></div>
+        </div>
+        <div id="play-progress" class="play-progress"><div class="play-progress-bar"><div id="play-progress-fill"></div></div><span id="play-progress-text">1 / 8</span></div>
+        <div class="play-right">
+          <span id="play-timer" class="hud-stat play-timer hidden">⏱️ 60</span>
+          <span class="hud-stat play-stars-pill">⭐ <b id="play-stars">0</b></span>
+          <span class="play-friends"><span id="play-buddy">🦸‍♂️</span><span id="play-pet" class="play-pet"></span></span>
+          <button id="btn-play-pause" class="hud-icon-btn hidden" title="Pause">⏸️</button>
+          <button id="btn-play-voice" class="hud-icon-btn" title="Voice on/off">🗣️</button>
+        </div>
+      </div>
+      <div id="play-stage" class="play-stage"></div>
+    </section>
+
+    <!-- ==================== RACE ==================== -->
+    <section id="screen-race" class="screen" aria-label="Racing Screen">
+      <div class="race-hud">
+        <div class="hud-left">
+          <button id="btn-race-exit" class="hud-btn" title="Back to Home">🏠 Home</button>
+          <div class="hud-track-name" id="hud-track-label">Number Valley</div>
+        </div>
+
+        <div class="hud-progress-wrap" aria-label="Race Progress">
+          <span class="hud-flag">🚦</span>
+          <div class="hud-progress-bar">
+            <div id="hud-progress-fill" class="hud-progress-fill"></div>
+            <div id="hud-bike-marker" class="hud-bike-marker">🏍️</div>
+          </div>
+          <span class="hud-flag">🏁</span>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-stat" title="Stars this race"><span>⭐</span> <span id="hud-race-stars">0</span></div>
+          <div class="hud-stat" title="Position"><span>🏆</span> <span id="hud-position">1st</span></div>
+          <div class="hud-stat hud-speed" title="Speed"><span>⚡</span> <span id="hud-speed">0</span> <small>km/h</small></div>
+          <button id="btn-toggle-music" class="hud-icon-btn" title="Music on/off">🎵</button>
+          <button id="btn-toggle-voice" class="hud-icon-btn" title="Voice on/off">🗣️</button>
+          <button id="btn-race-pause" class="hud-icon-btn" title="Pause (Esc)">⏸️</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="race-canvas" width="1100" height="580"></canvas>
+        <div id="voice-subtitle" class="voice-subtitle hidden" role="status" aria-live="polite">
+          <span id="voice-subtitle-avatar">🦸‍♂️</span>
+          <span id="voice-subtitle-text">Get ready to race!</span>
+        </div>
+        <div id="countdown-overlay" class="countdown-overlay hidden">
+          <div id="countdown-text" class="countdown-number">3</div>
+        </div>
+        <div id="turbo-banner" class="turbo-banner hidden">🔥 SUPER TURBO BOOST! 🔥</div>
+      </div>
+
+      <div class="race-controls">
+        <button id="ctrl-left" class="arcade-btn arcade-dir" aria-label="Steer Left">⬅️ <span>LEFT</span></button>
+        <button id="ctrl-jump" class="arcade-btn arcade-jump" aria-label="Jump">🚀 <span>JUMP!</span></button>
+        <button id="ctrl-right" class="arcade-btn arcade-dir" aria-label="Steer Right"><span>RIGHT</span> ➡️</button>
+      </div>
+    </section>
+
+    <!-- ==================== BRAIN GATE (any puzzle type) ==================== -->
+    <div id="modal-gate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gate-prompt">
+      <div class="challenge-card gate-card">
+        <div class="challenge-top">
+          <div class="challenge-category-pill" id="gate-pill">⚡ Brain Gate</div>
+          <div class="challenge-audio-btns">
+            <button id="btn-gate-hear" class="mini-action-btn">🔊 Hear Again</button>
+            <button id="btn-gate-slow" class="mini-action-btn">🐢 Word by Word</button>
+            <button id="btn-gate-hint" class="mini-action-btn hint-btn">💡 Hint</button>
+          </div>
+        </div>
+
+        <div class="challenge-body">
+          <div class="challenge-buddy">
+            <div class="buddy-face" id="gate-buddy-face">🦸‍♂️</div>
+            <div class="buddy-tag" id="gate-buddy-name">Captain Zoom</div>
+          </div>
+          <div class="challenge-prompt-area">
+            <h2 id="gate-prompt" class="challenge-question gate-prompt">Question</h2>
+            <div id="gate-hint-box" class="challenge-hint-box hidden"></div>
+          </div>
+        </div>
+
+        <div id="gate-lock-banner" class="challenge-lock-banner">👂 Listen &amp; read carefully first!</div>
+        <div id="gate-stage" class="gate-stage"></div>
+        <div id="gate-feedback" class="challenge-feedback hidden"></div>
+        <div class="challenge-retry-wrap">
+          <button id="btn-gate-fresh" class="big-cta-btn cta-blue hidden">🔁 Got it! Give Me a New Puzzle!</button>
+          <button id="btn-gate-continue" class="big-cta-btn cta-green hidden">🏁 Zoom On!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RESULTS (every mode) ==================== -->
+    <div id="modal-results" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
+      <div id="results-card" class="results-card" data-medal="gold">
+        <div class="results-rays" aria-hidden="true"></div>
+        <div id="results-medal" class="results-medal">🥇</div>
+        <h2 id="results-title">Gold Medal!</h2>
+        <p id="results-sub" class="results-sub"></p>
+        <div id="results-new" class="results-new hidden">✨ NEW BEST!</div>
+        <div class="results-stats">
+          <div class="rs-box"><b id="results-stars">+0</b><span>Stars</span></div>
+          <div class="rs-box"><b id="results-stat2">0</b><span id="results-stat2-lbl">First try</span></div>
+          <div class="rs-box"><b id="results-stat3">-</b><span id="results-stat3-lbl">Rank</span></div>
+        </div>
+        <div class="results-xp"><span id="results-rank">🐣 Rookie</span><div class="xp-bar"><div id="results-xp-fill"></div></div><span id="results-xp">+0 XP</span></div>
+        <div class="results-podium">
+          <canvas id="podium-canvas" width="300" height="170" aria-hidden="true"></canvas>
+          <span id="podium-pet" class="podium-pet"></span>
+          <span id="podium-medal" class="podium-medal"></span>
+        </div>
+        <div id="results-learned" class="finish-learned hidden"><strong>🧠 You learned:</strong><ul id="results-learned-list"></ul></div>
+        <div id="results-stickers" class="finish-unlock-banner hidden"></div>
+        <div class="results-actions">
+          <button id="btn-res-again" class="toy-btn green">🔁 Play Again</button>
+          <button id="btn-res-mode" class="toy-btn blue">🎮 Another Game</button>
+          <button id="btn-res-concept" class="toy-btn purple">📚 Learn Something Else</button>
+          <button id="btn-res-photo" class="toy-btn gold">📸 Save Picture</button>
+          <button id="btn-res-home" class="toy-btn ghost">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+    <div id="perfect-burst" class="perfect-burst hidden" aria-hidden="true"><span>🏆</span><b>PERFECT!</b></div>
+
+    <!-- ==================== LEVEL UP ==================== -->
+    <div id="modal-levelup" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="celebrate-card levelup-card">
+        <div class="levelup-tag">⭐ LEVEL UP! ⭐</div>
+        <div id="levelup-emoji" class="levelup-emoji">🏎️</div>
+        <h2>You are now a <span id="levelup-name">Racer</span>!</h2>
+        <p id="levelup-gift" class="levelup-gift"></p>
+        <button id="btn-levelup-ok" class="toy-btn green">🎉 Awesome!</button>
+      </div>
+    </div>
+
+    <!-- ==================== DAILY CHEST ==================== -->
+    <div id="modal-daily" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="celebrate-card daily-card">
+        <h2 id="daily-title">Your daily mystery chest!</h2>
+        <button id="daily-chest" class="daily-chest shake" aria-label="Open chest">🧰</button>
+        <div id="daily-prizes" class="daily-prizes"></div>
+        <div id="daily-days" class="daily-days"></div>
+        <p class="daily-help">Open a chest every day — day 7 is a GIANT chest!</p>
+        <button id="btn-daily-open" class="toy-btn gold">🎁 Open it!</button>
+        <button id="btn-daily-close" class="toy-btn green hidden">👍 Yay!</button>
+      </div>
+    </div>
+
+    <!-- ==================== GARAGE ==================== -->
+    <div id="modal-garage" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="panel-card panel-wide garage-panel">
+        <div class="panel-header">
+          <h2>🏎️ Super Garage</h2>
+          <div class="panel-header-right">
+            <span class="star-pill">⭐ <span id="garage-stars">0</span></span>
+            <button id="btn-close-garage" class="close-x-btn" aria-label="Close Garage">✖</button>
+          </div>
+        </div>
+
+        <div class="garage-layout">
+          <aside class="garage-preview">
+            <canvas id="garage-preview-canvas" width="320" height="230" aria-label="Your vehicle preview"></canvas>
+            <h3 id="garage-preview-name">Red Lightning Bike</h3>
+            <div id="garage-perk" class="garage-perk hidden"></div>
+            <div id="garage-stat-bars" class="stat-bars"></div>
+          </aside>
+          <div class="garage-main">
+            <div class="garage-tabs">
+              <button class="tab-btn active" data-garage-tab="vehicles">🚗 Vehicles</button>
+              <button class="tab-btn" data-garage-tab="paint">🎨 Paint</button>
+              <button class="tab-btn" data-garage-tab="decals">🔥 Decals</button>
+              <button class="tab-btn" data-garage-tab="trails">🌈 Trails</button>
+              <button class="tab-btn" data-garage-tab="pets">🐾 Pets</button>
+              <button class="tab-btn" data-garage-tab="helmets">🪖 Helmets</button>
+              <button class="tab-btn" data-garage-tab="upgrades">🔧 Upgrades</button>
+            </div>
+            <div id="garage-content" class="garage-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STICKER BOOK ==================== -->
+    <div id="modal-stickers" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="panel-card panel-wide">
+        <div class="panel-header">
+          <h2>📒 Stickers &amp; Trophies</h2>
+          <button id="btn-close-stickers" class="close-x-btn" aria-label="Close Sticker Book">✖</button>
+        </div>
+        <div class="garage-tabs">
+          <button class="tab-btn active" data-book-tab="cabinet">🏆 Trophy Cabinet</button>
+          <button class="tab-btn" data-book-tab="stickers">📒 Sticker Book</button>
+        </div>
+        <div id="trophy-cabinet" class="trophy-cabinet"></div>
+        <div id="sticker-grid" class="sticker-book-grid hidden"></div>
+      </div>
+    </div>
+
+    <!-- ==================== EXPLORER ==================== -->
+    <div id="modal-explorer" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="panel-card panel-wide">
+        <div class="panel-header">
+          <h2>🔭 Explorer — Tap &amp; Hear!</h2>
+          <button id="btn-close-explorer" class="close-x-btn" aria-label="Close Explorer">✖</button>
+        </div>
+        <div class="garage-tabs">
+          <button class="tab-btn active" data-explorer-tab="abc">🔠 ABC Sounds</button>
+          <button class="tab-btn" data-explorer-tab="spell">🔤 Spell It</button>
+          <button class="tab-btn" data-explorer-tab="shapes">🔷 Shapes</button>
+          <button class="tab-btn" data-explorer-tab="clock">⏰ Clock</button>
+          <button class="tab-btn" data-explorer-tab="opposites">↔️ Opposites</button>
+          <button class="tab-btn" data-explorer-tab="colours">🎨 Colours</button>
+          <button class="tab-btn" data-explorer-tab="planets">☀️ Solar System</button>
+          <button class="tab-btn" data-explorer-tab="english">📚 One &amp; Many</button>
+          <button class="tab-btn" data-explorer-tab="manners">🙏 Manners</button>
+          <button class="tab-btn" data-explorer-tab="math">🔢 Math Tricks</button>
+        </div>
+        <div id="explorer-content" class="explorer-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PARENT CORNER ==================== -->
+    <div id="modal-parent" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="panel-card panel-wide">
+        <div class="panel-header">
+          <h2>🛡️ Parent Corner &amp; Voice Studio</h2>
+          <button id="btn-close-parent" class="close-x-btn" aria-label="Close Parent Corner">✖</button>
+        </div>
+        <div class="parent-sections">
+          <div class="parent-box">
+            <h3>📊 Learning Progress</h3>
+            <div class="progress-stats-grid" id="parent-stats-grid"></div>
+            <h3>🎯 Accuracy by Subject (first try)</h3>
+            <div id="parent-subjects" class="subject-bars"></div>
+            <h3>🔤 Words to Practise</h3>
+            <div id="parent-missed-words" class="missed-words"></div>
+          </div>
+          <div class="parent-box">
+            <h3>📝 My Spelling Words</h3>
+            <p class="parent-help">Type this week's school spelling words (separate with commas or new lines). They show up in the 🔤 Spelling and 🌈 Mix concepts, in every game mode.</p>
+            <textarea id="input-custom-words" rows="3" placeholder="e.g. jump, green, friend, school"></textarea>
+            <div class="parent-btn-row">
+              <button id="btn-save-words" class="mini-action-btn">💾 Save Words</button>
+              <button id="btn-clear-words" class="mini-action-btn danger-btn">🧹 Clear</button>
+            </div>
+            <div id="custom-words-list" class="missed-words"></div>
+            <h3>⚙️ Level &amp; Rider</h3>
+            <div class="form-row">
+              <label for="input-rider-name">Rider's Name:</label>
+              <input id="input-rider-name" type="text" maxlength="16" placeholder="Super Rider" />
+            </div>
+            <div class="form-row">
+              <label for="select-difficulty">Learning Level:</label>
+              <select id="select-difficulty">
+                <option value="starter">🌱 Starter (Ages 4–5): easy numbers, short words, picture clues</option>
+                <option value="explorer">🚀 Explorer (Ages 6–7): numbers to 20, longer words</option>
+                <option value="brainiac">🔥 Brainiac (Ages 7–8): hard puzzles first, faster catcher</option>
+              </select>
+            </div>
+            <h3>🗣️ Clear Voice Settings</h3>
+            <div class="form-row">
+              <label for="select-system-voice">System Voice:</label>
+              <select id="select-system-voice"></select>
+            </div>
+            <div class="form-row">
+              <label for="range-voice-rate">Speaking Speed: <span id="lbl-voice-rate">0.94</span>x</label>
+              <input id="range-voice-rate" type="range" min="0.75" max="1.15" step="0.02" value="0.94" />
+            </div>
+            <div class="form-row">
+              <label for="range-voice-pitch">Voice Warmth/Pitch: <span id="lbl-voice-pitch">1.08</span></label>
+              <input id="range-voice-pitch" type="range" min="0.85" max="1.30" step="0.02" value="1.08" />
+            </div>
+            <div class="parent-btn-row">
+              <button id="btn-test-voice-parent" class="mini-action-btn">🔊 Test Voice</button>
+              <button id="btn-reset-progress" class="mini-action-btn danger-btn">🗑️ Reset Progress</button>
+            </div>
+            <h3>🔒 Privacy</h3>
+            <p class="parent-help">No accounts, ads or tracking. Names, words and progress are saved only in this browser. Voices and the 🎙️ reading check use your browser's speech features: some browsers send the spoken text or microphone audio to an online service. Choose a voice marked "on device" where you can, and skip the microphone if you prefer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAUSE ==================== -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="finish-card pause-card">
+        <h2>⏸️ Pit Stop!</h2>
+        <p class="finish-sub">Take a breath, grab some water, and jump back in!</p>
+        <div class="finish-actions">
+          <button id="btn-resume-race" class="big-cta-btn cta-green">▶️ Keep Racing!</button>
+          <button id="btn-pause-home" class="big-cta-btn cta-purple">🏠 Back Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- Core -->
+  <script src="src/core/audio.js"></script>
+  <script src="src/core/storage.js"></script>
+  <!-- Data -->
+  <script src="src/data/curriculum.js"></script>
+  <script src="src/data/puzzles.js"></script>
+  <script src="src/data/spelling.js"></script>
+  <script src="src/data/basics.js"></script>
+  <script src="src/data/vehicles.js"></script>
+  <script src="src/data/stickers.js"></script>
+  <script src="src/data/pets.js"></script>
+  <!-- Puzzles -->
+  <script src="src/puzzles/normalize.js"></script>
+  <script src="src/puzzles/deck.js"></script>
+  <script src="src/puzzles/renderers.js"></script>
+  <script src="src/puzzles/gate.js"></script>
+  <!-- Racing -->
+  <script src="src/game/renderer.js"></script>
+  <script src="src/game/engine.js"></script>
+  <!-- Modes -->
+  <script src="src/modes/concepts.js"></script>
+  <script src="src/app/progress.js"></script>
+  <script src="src/app/garage.js"></script>
+  <script src="src/app/results.js"></script>
+  <script src="src/modes/modes.js"></script>
+  <script src="src/modes/race.js"></script>
+  <script src="src/modes/quest.js"></script>
+  <script src="src/modes/balloon.js"></script>
+  <script src="src/modes/memory.js"></script>
+  <script src="src/modes/lightning.js"></script>
+  <!-- App -->
+  <script src="src/app/app.js"></script>
+  <script src="src/app/debug.js"></script>
+</body>
+</html>
